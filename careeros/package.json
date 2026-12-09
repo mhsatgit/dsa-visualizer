@@ -1,0 +1,19 @@
+{
+  "name": "careeros-algorithm-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "test": "node --test tests/catalog.test.mjs",
+    "test:watch": "node --test --watch tests/catalog.test.mjs",
+    "build:offline": "node scripts/build-offline.mjs",
+    "build:traces": "node scripts/build-traces.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "@babel/generator": "8.1.5",
+    "@babel/parser": "8.1.6",
+    "@babel/traverse": "8.1.6",
+    "@babel/types": "8.1.6"
+  }
+}

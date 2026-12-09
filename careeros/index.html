@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10372e" />
+    <title>Problem Visualizer · CareerOS</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="nav-inner">
+        <a class="brand" href="#problems" aria-label="CareerOS home"
+          ><span class="brandmark"><i></i><i></i><i></i></span>Career<span>OS</span></a
+        ><span class="nav-divider"></span><span class="workspace">Learning workspace</span>
+        <nav aria-label="Main navigation">
+          <button data-nav="problems">Problem Studio</button
+          ><button data-nav="structures">Data Structures</button
+          ><button data-nav="saved">Saved</button>
+        </nav>
+        <button
+          class="search-shortcut"
+          id="global-search"
+          title="Search problems"
+          aria-label="Search problems"
+        >
+          <i data-icon="search"></i><kbd>/</kbd>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-art"><canvas id="hero-canvas" aria-hidden="true"></canvas></div>
+        <div class="hero-inner">
+          <div class="lab-label"><span class="lab-dot"></span> ALGORITHM LAB</div>
+          <h1>Problem <em>Visualizer</em></h1>
+          <p>Explore algorithms step by step, from input to output.</p>
+        </div>
+      </section>
+      <div class="shell">
+        <div class="section-line">
+          <span class="section-kicker"><i data-icon="layout"></i> WORKSPACE</span
+          ><button
+            type="button"
+            class="online"
+            id="verify"
+            title="Rerun all catalog example checks"
+          >
+            <b></b><span>Checking examples…</span>
+          </button>
+        </div>
+        <div class="layout">
+          <aside class="library card">
+            <div class="library-head">
+              <h2 id="library-title">Problem library</h2>
+              <span id="lib-count" class="count"></span
+              ><button id="browse" class="outline" aria-expanded="false" aria-controls="list">
+                Browse
+              </button>
+            </div>
+            <select id="collection" aria-label="Problem collection">
+              <option value="problems">CareerOS DSA catalog</option>
+              <option value="archive">Original practice library</option>
+            </select>
+            <div class="search-field">
+              <i data-icon="search"></i
+              ><input id="search" placeholder="Search problems…" aria-label="Search catalog" /><kbd
+                >/</kbd
+              >
+            </div>
+            <div class="filter-row">
+              <button id="filter" aria-haspopup="dialog"><i data-icon="filter"></i> Filters</button
+              ><span id="list-count"></span>
+            </div>
+            <div id="list"></div>
+          </aside>
+          <section id="detail" class="detail card" aria-label="Problem workspace"></section>
+        </div>
+      </div>
+    </main>
+    <dialog id="filters">
+      <form method="dialog">
+        <div class="dialog-head">
+          <h2>Library filters</h2>
+          <button aria-label="Close filters" class="icon-btn">×</button>
+        </div>
+        <label>Topic<select id="topic-filter"></select></label
+        ><label
+          >Difficulty<select id="diff-filter">
+            <option>All levels</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select></label
+        >
+        <div class="dialog-actions">
+          <button type="button" id="clear-filter">Clear filters</button
+          ><button class="primary">Show results</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" id="toast"></div>
+  </body>
+</html>
