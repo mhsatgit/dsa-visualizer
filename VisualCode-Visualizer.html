@@ -258,7 +258,8 @@ nav button.active {
   background: var(--selected, #e8f4ec);
 }
 .search-shortcut,
-.theme-toggle {
+.theme-toggle,
+.source-link {
   border: 1px solid var(--line);
   border-radius: 7px;
   display: flex;
@@ -268,14 +269,16 @@ nav button.active {
   padding: 5px 7px;
   gap: 8px;
 }
-.theme-toggle {
+.theme-toggle,
+.source-link {
   width: 36px;
   height: 36px;
   flex: none;
   justify-content: center;
   color: var(--green);
 }
-.theme-toggle:hover {
+.theme-toggle:hover,
+.source-link:hover {
   background: var(--selected, #e8f4ec);
 }
 .search-shortcut .ico {
@@ -1725,6 +1728,16 @@ dialog [hidden] {
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
           <i data-icon="moon"></i>
         </button>
+        <a
+          class="source-link"
+          href="https://github.com/mhsatgit/dsa-visualizer"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View source code on GitHub"
+          title="View source code on GitHub"
+        >
+          <i data-icon="code"></i>
+        </a>
       </div>
     </header>
     <main>
