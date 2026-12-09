@@ -69,20 +69,24 @@ function nodesDiagram(nodes, vars) {
   return `<svg class="lc-nodes" style="width:${Math.min(w, Math.max(width, 240))}px;height:${Math.min(360, h)}px;min-width:${Math.min(width, 2400)}px" viewBox="0 0 ${width} ${h}" aria-label="Live node values and pointers" role="img"><defs><marker id="lc-arrow" viewBox="0 0 6 6" markerWidth="5" markerHeight="5" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="#739e80"/></marker></defs><g class="lc-edges">${links}</g>${figures}</svg>`;
 }
 function graphDiagram(input, vars, number) {
-  let count = input.n ?? input.numCourses ?? input.graph?.length ?? input.isConnected?.length ?? 0;
+  let count =
+    input.n ?? input.numCourses ?? input.graph?.length ?? input.isConnected?.length ??
+    (number === 1202 ? input.s.length : 0);
   let edges =
     input.edges ||
     input.flights ||
     input.times ||
     input.roads ||
     input.connections ||
-    input.prerequisites;
+    input.prerequisites ||
+    input.pairs;
   if (number === 1168) {
     edges = [...input.pipes, ...input.wells.map((cost, i) => [0, i + 1, cost])];
     count++;
   }
   if (input.beforeItems) edges = input.beforeItems.flatMap((row, i) => row.map((j) => [j, i]));
   if ([207, 210].includes(number)) edges = edges.map(([a, b]) => [b, a]);
+  if (number === 1514) edges = edges.map(([a, b], i) => [a, b, input.succProb[i]]);
   if (input.graph) edges = input.graph.flatMap((row, i) => row.map((j) => [i, j]));
   if (input.isConnected)
     edges = input.isConnected.flatMap((row, i) =>

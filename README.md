@@ -6,6 +6,8 @@ This project contains the 161 problems from the supplied VisualCode catalog, org
 
 Open the included `VisualCode-Visualizer.html` in a modern browser to use it offline. To serve the editable source, run `py -m http.server 3000` on Windows or `python3 -m http.server 3000` on macOS or Linux. Then open `http://localhost:3000`.
 
+Use the moon or sun icon in the header to switch appearance. The browser remembers your preference where browser storage is available.
+
 Choose **Test cases** or **+ Custom input** in the trace selector. Edit the example JSON and select **Run custom case**. Cases and bookmarks are stored in the current browser where browser storage is available. The visualizer limits the size of custom inputs and samples long traces to keep playback usable.
 
 ## Verify and rebuild
@@ -16,3 +18,7 @@ Choose **Test cases** or **+ Custom input** in the trace selector. Edit the exam
 - With Node.js 24, run `npm ci` to install the build tools. If you change the solution source in `catalog/data.js`, run `npm run build:traces` before testing. Run `npm run build:offline` to regenerate the standalone HTML.
 
 The catalog links to the original LeetCode pages and the specific Doocs reference revision. The 387 published examples and 96 VisualCode practice cases are labeled in the interface. [Catalog sources](catalog/SOURCES.md)
+
+## GitHub Pages
+
+Set **Settings → Pages → Source** to **GitHub Actions**. The deploy workflow runs the tests, rebuilds the standalone HTML, and publishes the site on pushes to `main`. [Open VisualCode on GitHub Pages](https://mhsatgit.github.io/dsa-visualizer/)

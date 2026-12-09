@@ -38,9 +38,28 @@ function write(key, value) {
     return false;
   }
 }
-const stored = read('career-saved', []),
+const themeButton = $('#theme-toggle');
+function setTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = theme;
+  themeButton.setAttribute('aria-pressed', String(dark));
+  themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  themeButton.innerHTML = icon(dark ? 'sun' : 'moon');
+  $('meta[name="theme-color"]').content = dark ? '#101c17' : '#10372e';
+}
+setTheme(document.documentElement.dataset.theme || 'light');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  try {
+    localStorage.setItem('visualcode-theme', theme);
+  } catch {}
+});
+const savedKey = 'visualcode-saved',
+  casesKey = 'visualcode-cases';
+const stored = read(savedKey, null) ?? read('career-saved', []),
   saved = new Set(Array.isArray(stored) ? stored : []);
-let custom = read('career-cases', {});
+let custom = read(casesKey, null) ?? read('career-cases', {});
 if (!custom || typeof custom !== 'object' || Array.isArray(custom)) custom = {};
 let mode = 'problems',
   p = problems[0],
@@ -546,7 +565,7 @@ document.addEventListener('click', async (e) => {
       const id = p.id;
       if (saved.has(id)) saved.delete(id);
       else saved.add(id);
-      const ok = write('career-saved', [...saved]);
+      const ok = write(savedKey, [...saved]);
       toast(
         ok
           ? saved.has(id)
@@ -637,7 +656,7 @@ document.addEventListener('submit', (e) => {
     const result = execute(p, input);
     if (!Array.isArray(custom[p.id])) custom[p.id] = [];
     custom[p.id].push(input);
-    const ok = write('career-cases', custom);
+    const ok = write(casesKey, custom);
     select(p, cases().length - 1, result);
     tab = 'visual';
     detail();

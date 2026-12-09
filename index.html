@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#10372e" />
+    <script>
+      try {
+        const theme = localStorage.getItem('visualcode-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <title>Problem Visualizer · VisualCode</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
@@ -26,6 +32,9 @@
           aria-label="Search problems"
         >
           <i data-icon="search"></i><kbd>/</kbd>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <i data-icon="moon"></i>
         </button>
       </div>
     </header>

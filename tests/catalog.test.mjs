@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { catalogData } from '../catalog/data.js';
 import { runCatalog } from '../catalog/runtime.js';
 import { accepts } from '../catalog/compare.js';
+import { executionStage } from '../catalog/view.js';
 import { problems, structures, execute } from '../engine.js';
 const entries = new Map(catalogData.map((p) => [p.number, p]));
 test('VisualCode list contains six placements per category and one shared problem', () => {
@@ -43,6 +44,21 @@ for (const p of catalogData)
       assert(r.frames.some((f) => f.line > 0) || r.events >= 2);
     }
   });
+test('graph visuals preserve swap positions and show edge probabilities', () => {
+  const swaps = entries.get(1202);
+  const swapInput = { s: 'abcd', pairs: [[0, 1]] };
+  const swapRun = runCatalog(swaps, swapInput);
+  const swapGraph = executionStage(swaps, swapRun.frames[0], swapInput, swapRun.events, null, 'Graph');
+  assert.equal((swapGraph.match(/<circle /g) || []).length, swapInput.s.length);
+
+  const probability = entries.get(1514);
+  const probabilityInput = probability.cases[0];
+  const probabilityRun = runCatalog(probability, probabilityInput);
+  const probabilityGraph = executionStage(
+    probability, probabilityRun.frames[0], probabilityInput, probabilityRun.events, null, 'Graph'
+  );
+  assert.match(probabilityGraph, /class="edge-label"[^>]*>0\.2<\/text>/);
+});
 const custom = [
   [3, { s: 'abba' }, 2],
   [167, { numbers: [-5, -1, 3, 8], target: 3 }, [1, 4]],
