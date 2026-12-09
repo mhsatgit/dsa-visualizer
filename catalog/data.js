@@ -275,7 +275,7 @@ export const catalogData = [
      "k": 0
     },
     "expected": 4,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -341,7 +341,7 @@ export const catalogData = [
      "s2": "abx"
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -512,7 +512,7 @@ export const catalogData = [
      ]
     },
     "expected": 4,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -713,7 +713,7 @@ export const catalogData = [
      "target": 9
     },
     "expected": 6,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -842,7 +842,7 @@ export const catalogData = [
       0
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -947,7 +947,7 @@ export const catalogData = [
      ]
     },
     "expected": 3,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -1427,7 +1427,7 @@ export const catalogData = [
     "expected": [
      7
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -1659,7 +1659,7 @@ export const catalogData = [
      ]
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -2141,7 +2141,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -2235,7 +2235,7 @@ export const catalogData = [
      "target": 9
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -2549,7 +2549,7 @@ export const catalogData = [
      "k": 3
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -2655,7 +2655,7 @@ export const catalogData = [
      "k": 1
     },
     "expected": 5,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -2760,7 +2760,7 @@ export const catalogData = [
      "threshold": 4
     },
     "expected": 3,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -3358,7 +3358,7 @@ export const catalogData = [
      "t": "z"
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -3579,7 +3579,7 @@ export const catalogData = [
      null,
      5
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    },
    {
     "input": {
@@ -3604,7 +3604,7 @@ export const catalogData = [
      null,
      0
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -3735,7 +3735,7 @@ export const catalogData = [
      "k": 0
     },
     "expected": 3,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -3918,7 +3918,7 @@ export const catalogData = [
      "goal": 1
     },
     "expected": 2,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -4011,7 +4011,7 @@ export const catalogData = [
      "k": 3
     },
     "expected": 3,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -4250,7 +4250,7 @@ export const catalogData = [
      1,
      1
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -4388,7 +4388,7 @@ export const catalogData = [
      "capacity": 2
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -4532,7 +4532,7 @@ export const catalogData = [
     "expected": [
      8
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -4666,7 +4666,7 @@ export const catalogData = [
      "right": 3
     },
     "expected": false,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -5011,7 +5011,7 @@ export const catalogData = [
      ]
     },
     "expected": "a",
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -5254,7 +5254,7 @@ export const catalogData = [
     "expected": [
      -1
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -5363,7 +5363,7 @@ export const catalogData = [
     "expected": [
      -1
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -5448,7 +5448,7 @@ export const catalogData = [
      ]
     },
     "expected": 6,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -5706,7 +5706,7 @@ export const catalogData = [
      1,
      2
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    },
    {
     "input": {
@@ -5730,7 +5730,7 @@ export const catalogData = [
      1,
      1
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -5877,7 +5877,7 @@ export const catalogData = [
     "expected": [
      3
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -6287,7 +6287,7 @@ export const catalogData = [
      "k": 2
     },
     "expected": 7,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -6525,7 +6525,7 @@ export const catalogData = [
      "k": 2
     },
     "expected": 4,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -6645,7 +6645,7 @@ export const catalogData = [
      "a",
      "b"
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -6820,7 +6820,7 @@ export const catalogData = [
      null,
      8
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -7010,7 +7010,7 @@ export const catalogData = [
       0
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -7116,7 +7116,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -7410,7 +7410,7 @@ export const catalogData = [
       6
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -7542,7 +7542,7 @@ export const catalogData = [
      ]
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -7662,7 +7662,7 @@ export const catalogData = [
      ]
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -8068,7 +8068,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -8156,7 +8156,7 @@ export const catalogData = [
      ]
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -8339,7 +8339,7 @@ export const catalogData = [
       0
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -8568,7 +8568,7 @@ export const catalogData = [
     "expected": [
      4
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -8655,7 +8655,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -9051,7 +9051,7 @@ export const catalogData = [
      3,
      2
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -9157,7 +9157,7 @@ export const catalogData = [
      2,
      1
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -9433,7 +9433,7 @@ export const catalogData = [
      "root": []
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -9740,7 +9740,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -9825,7 +9825,7 @@ export const catalogData = [
      ]
     },
     "expected": -5,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -10310,7 +10310,7 @@ export const catalogData = [
      "root": []
     },
     "expected": [],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -10407,7 +10407,7 @@ export const catalogData = [
     "expected": [
      4
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -10506,7 +10506,7 @@ export const catalogData = [
      4,
      "#"
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -10589,7 +10589,7 @@ export const catalogData = [
      ]
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -10697,7 +10697,7 @@ export const catalogData = [
      1,
      3
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -10792,7 +10792,7 @@ export const catalogData = [
      "k": 1
     },
     "expected": 4,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -11137,7 +11137,7 @@ export const catalogData = [
     "expected": [
      8
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -11394,7 +11394,7 @@ export const catalogData = [
       4
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -11501,7 +11501,7 @@ export const catalogData = [
       2
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -11609,7 +11609,7 @@ export const catalogData = [
       4
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -11719,7 +11719,7 @@ export const catalogData = [
       4
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -11952,7 +11952,7 @@ export const catalogData = [
       3
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -12050,7 +12050,7 @@ export const catalogData = [
      "r",
      "s"
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -12310,7 +12310,7 @@ export const catalogData = [
       "aba"
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -12386,7 +12386,7 @@ export const catalogData = [
      "n": 2
     },
     "expected": [],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -12445,7 +12445,7 @@ export const catalogData = [
      "n": 2
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -12565,7 +12565,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -12822,7 +12822,7 @@ export const catalogData = [
      ]
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -13087,7 +13087,7 @@ export const catalogData = [
       3
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -13813,7 +13813,7 @@ export const catalogData = [
      "prerequisites": []
     },
     "expected": true,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -14063,7 +14063,7 @@ export const catalogData = [
     "expected": [
      0
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -14421,7 +14421,7 @@ export const catalogData = [
      0,
      1
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -14772,7 +14772,7 @@ export const catalogData = [
      ]
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -14922,7 +14922,7 @@ export const catalogData = [
      1,
      3
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -15410,7 +15410,7 @@ export const catalogData = [
      ]
     },
     "expected": false,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -16372,7 +16372,7 @@ export const catalogData = [
      "distanceThreshold": 3
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -16564,7 +16564,7 @@ export const catalogData = [
      ]
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -16729,7 +16729,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -16864,7 +16864,7 @@ export const catalogData = [
      ]
     },
     "expected": 3,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -17005,7 +17005,7 @@ export const catalogData = [
      ]
     },
     "expected": 4,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -17213,7 +17213,7 @@ export const catalogData = [
       2
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -17399,7 +17399,7 @@ export const catalogData = [
      ]
     },
     "expected": 0,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -17765,7 +17765,7 @@ export const catalogData = [
      null,
      true
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    },
    {
     "input": {
@@ -17784,7 +17784,7 @@ export const catalogData = [
      null,
      false
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -17947,7 +17947,7 @@ export const catalogData = [
      null,
      true
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    },
    {
     "input": {
@@ -17966,7 +17966,7 @@ export const catalogData = [
      null,
      false
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -18136,7 +18136,7 @@ export const catalogData = [
     "expected": [
      "a"
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -18259,7 +18259,7 @@ export const catalogData = [
      "sentence": "cat cow"
     },
     "expected": "c c",
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -18378,7 +18378,7 @@ export const catalogData = [
      null,
      5
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    },
    {
     "input": {
@@ -18397,7 +18397,7 @@ export const catalogData = [
      null,
      0
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -18574,7 +18574,7 @@ export const catalogData = [
       "cat"
      ]
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -18747,7 +18747,7 @@ export const catalogData = [
      ]
     },
     "expected": 5,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -18896,7 +18896,7 @@ export const catalogData = [
     "expected": [
      0
     ],
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -19046,7 +19046,7 @@ export const catalogData = [
      "n": 2
     },
     "expected": 1073741824,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -19106,7 +19106,7 @@ export const catalogData = [
      "n": 1
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -19179,7 +19179,7 @@ export const catalogData = [
      ]
     },
     "expected": 7,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [
@@ -19420,7 +19420,7 @@ export const catalogData = [
      "n": 1
     },
     "expected": 1,
-    "origin": "CareerOS practice"
+    "origin": "VisualCode practice"
    }
   ],
   "cases": [

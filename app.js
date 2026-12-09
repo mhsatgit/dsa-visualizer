@@ -57,7 +57,7 @@ let mode = 'problems',
 const cases = () => [...p.cases, ...(Array.isArray(custom[p.id]) ? custom[p.id] : [])];
 const caseName = (i) =>
   i < p.cases.length
-    ? (p.examples?.[i]?.origin === 'CareerOS practice' ? 'Practice ' : 'Example ') + (i + 1)
+    ? (p.examples?.[i]?.origin === 'VisualCode practice' ? 'Practice ' : 'Example ') + (i + 1)
     : 'Custom ' + (i - p.cases.length + 1);
 const catalog = () =>
   mode === 'structures'

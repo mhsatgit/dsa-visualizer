@@ -1,4 +1,4 @@
-# CareerOS DSA problems
+# VisualCode DSA problems
 
 161 distinct problems across 27 categories. Top K Frequent Elements (#347) belongs to two categories.
 

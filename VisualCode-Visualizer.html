@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#10372e" />
-    <title>Problem Visualizer · CareerOS</title>
+    <title>Problem Visualizer · VisualCode</title>
     <style>@font-face {
   font-family: 'DM Sans';
   font-style: normal;
@@ -1647,8 +1647,8 @@ dialog [hidden] {
   <body>
     <header class="top">
       <div class="nav-inner">
-        <a class="brand" href="#problems" aria-label="CareerOS home"
-          ><span class="brandmark"><i></i><i></i><i></i></span>Career<span>OS</span></a
+        <a class="brand" href="#problems" aria-label="VisualCode home"
+          ><span class="brandmark"><i></i><i></i><i></i></span>Visual<span>Code</span></a
         ><span class="nav-divider"></span><span class="workspace">Learning workspace</span>
         <nav aria-label="Main navigation">
           <button data-nav="problems">Problem Studio</button
@@ -1696,7 +1696,7 @@ dialog [hidden] {
               </button>
             </div>
             <select id="collection" aria-label="Problem collection">
-              <option value="problems">CareerOS DSA catalog</option>
+              <option value="problems">VisualCode DSA catalog</option>
               <option value="archive">Original practice library</option>
             </select>
             <div class="search-field">
@@ -1738,8 +1738,8 @@ dialog [hidden] {
     </dialog>
     <div class="toast" role="status" id="toast"></div>
   <script>(() => {
-  // <define:__CAREEROS_HELPER_CODE__>
-  var define_CAREEROS_HELPER_CODE_default = { "19": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "21": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "23": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}\n\nclass ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "24": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "25": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "92": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "138": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}\n\nconst _Node = ListNode;", "239": "class Deque {\n  constructor() {\n    this.data = new Map();\n    this.first = 0;\n    this.end = 0;\n  }\n  isEmpty() {\n    return this.first === this.end;\n  }\n  front() {\n    return this.data.get(this.first);\n  }\n  back() {\n    return this.data.get(this.end - 1);\n  }\n  pushBack(v) {\n    this.data.set(this.end++, v);\n  }\n  popFront() {\n    if (!this.isEmpty()) this.data.delete(this.first++);\n  }\n  popBack() {\n    if (!this.isEmpty()) this.data.delete(--this.end);\n  }\n}", "692": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}", "703": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}\n\nconst MinPriorityQueue = PriorityQueue;", "743": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}", "1046": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}\n\nclass MaxPriorityQueue extends PriorityQueue {\n  constructor() {\n    super((a, b) => b - a);\n  }\n}", "1514": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}", "1976": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}" };
+  // <define:__VISUALCODE_HELPER_CODE__>
+  var define_VISUALCODE_HELPER_CODE_default = { "19": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "21": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "23": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}\n\nclass ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "24": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "25": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "92": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}", "138": "class ListNode {\n  constructor(val = 0, next = null, random = null) {\n    Object.assign(this, { val, next, random });\n  }\n}\n\nconst _Node = ListNode;", "239": "class Deque {\n  constructor() {\n    this.data = new Map();\n    this.first = 0;\n    this.end = 0;\n  }\n  isEmpty() {\n    return this.first === this.end;\n  }\n  front() {\n    return this.data.get(this.first);\n  }\n  back() {\n    return this.data.get(this.end - 1);\n  }\n  pushBack(v) {\n    this.data.set(this.end++, v);\n  }\n  popFront() {\n    if (!this.isEmpty()) this.data.delete(this.first++);\n  }\n  popBack() {\n    if (!this.isEmpty()) this.data.delete(--this.end);\n  }\n}", "692": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}", "703": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}\n\nconst MinPriorityQueue = PriorityQueue;", "743": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}", "1046": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}\n\nclass MaxPriorityQueue extends PriorityQueue {\n  constructor() {\n    super((a, b) => b - a);\n  }\n}", "1514": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}", "1976": "class PriorityQueue {\n  constructor(compare = (a, b) => a - b) {\n    this.compare = compare;\n    this.items = [];\n  }\n  size() {\n    return this.items.length;\n  }\n  isEmpty() {\n    return !this.size();\n  }\n  front() {\n    return this.items[0];\n  }\n  toArray() {\n    return [...this.items].sort(this.compare);\n  }\n  enqueue(value) {\n    const a = this.items;\n    let i = a.length;\n    a.push(value);\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (this.compare(a[parent], value) <= 0) break;\n      a[i] = a[parent];\n      i = parent;\n    }\n    a[i] = value;\n  }\n  dequeue() {\n    if (!this.items.length) return undefined;\n    const a = this.items,\n      first = a[0],\n      last = a.pop();\n    if (!a.length) return first;\n    let i = 0;\n    while (i * 2 + 1 < a.length) {\n      let child = i * 2 + 1;\n      if (child + 1 < a.length && this.compare(a[child + 1], a[child]) < 0) child++;\n      if (this.compare(last, a[child]) <= 0) break;\n      a[i] = a[child];\n      i = child;\n    }\n    a[i] = last;\n    return first;\n  }\n}" };
 
   // catalog/data.js
   var catalogData = [
@@ -2020,7 +2020,7 @@ There may exists other ways to achieve this answer too.`
             "k": 0
           },
           "expected": 4,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -2086,7 +2086,7 @@ There may exists other ways to achieve this answer too.`
             "s2": "abx"
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -2257,7 +2257,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 4,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -2458,7 +2458,7 @@ There may exists other ways to achieve this answer too.`
             "target": 9
           },
           "expected": 6,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -2587,7 +2587,7 @@ There may exists other ways to achieve this answer too.`
               0
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -2692,7 +2692,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 3,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -3172,7 +3172,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             7
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -3404,7 +3404,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -3886,7 +3886,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -3980,7 +3980,7 @@ There may exists other ways to achieve this answer too.`
             "target": 9
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -4294,7 +4294,7 @@ There may exists other ways to achieve this answer too.`
             "k": 3
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -4400,7 +4400,7 @@ There may exists other ways to achieve this answer too.`
             "k": 1
           },
           "expected": 5,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -4505,7 +4505,7 @@ There may exists other ways to achieve this answer too.`
             "threshold": 4
           },
           "expected": 3,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -5103,7 +5103,7 @@ There may exists other ways to achieve this answer too.`
             "t": "z"
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -5324,7 +5324,7 @@ There may exists other ways to achieve this answer too.`
             null,
             5
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         },
         {
           "input": {
@@ -5349,7 +5349,7 @@ There may exists other ways to achieve this answer too.`
             null,
             0
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -5480,7 +5480,7 @@ There may exists other ways to achieve this answer too.`
             "k": 0
           },
           "expected": 3,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -5663,7 +5663,7 @@ There may exists other ways to achieve this answer too.`
             "goal": 1
           },
           "expected": 2,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -5756,7 +5756,7 @@ There may exists other ways to achieve this answer too.`
             "k": 3
           },
           "expected": 3,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -5995,7 +5995,7 @@ There may exists other ways to achieve this answer too.`
             1,
             1
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -6133,7 +6133,7 @@ There may exists other ways to achieve this answer too.`
             "capacity": 2
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -6277,7 +6277,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             8
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -6411,7 +6411,7 @@ There may exists other ways to achieve this answer too.`
             "right": 3
           },
           "expected": false,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -6756,7 +6756,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": "a",
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -6999,7 +6999,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             -1
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -7108,7 +7108,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             -1
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -7193,7 +7193,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 6,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -7451,7 +7451,7 @@ There may exists other ways to achieve this answer too.`
             1,
             2
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         },
         {
           "input": {
@@ -7475,7 +7475,7 @@ There may exists other ways to achieve this answer too.`
             1,
             1
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -7622,7 +7622,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             3
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -8032,7 +8032,7 @@ There may exists other ways to achieve this answer too.`
             "k": 2
           },
           "expected": 7,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -8270,7 +8270,7 @@ There may exists other ways to achieve this answer too.`
             "k": 2
           },
           "expected": 4,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -8390,7 +8390,7 @@ There may exists other ways to achieve this answer too.`
             "a",
             "b"
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -8565,7 +8565,7 @@ There may exists other ways to achieve this answer too.`
             null,
             8
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -8755,7 +8755,7 @@ There may exists other ways to achieve this answer too.`
               0
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -8861,7 +8861,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -9155,7 +9155,7 @@ There may exists other ways to achieve this answer too.`
               6
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -9287,7 +9287,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -9407,7 +9407,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -9813,7 +9813,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -9901,7 +9901,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -10084,7 +10084,7 @@ There may exists other ways to achieve this answer too.`
               0
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -10313,7 +10313,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             4
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -10400,7 +10400,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -10796,7 +10796,7 @@ There may exists other ways to achieve this answer too.`
             3,
             2
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -10902,7 +10902,7 @@ There may exists other ways to achieve this answer too.`
             2,
             1
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -11178,7 +11178,7 @@ There may exists other ways to achieve this answer too.`
             "root": []
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -11485,7 +11485,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -11570,7 +11570,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": -5,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12055,7 +12055,7 @@ There may exists other ways to achieve this answer too.`
             "root": []
           },
           "expected": [],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12152,7 +12152,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             4
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12251,7 +12251,7 @@ There may exists other ways to achieve this answer too.`
             4,
             "#"
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12334,7 +12334,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12442,7 +12442,7 @@ There may exists other ways to achieve this answer too.`
             1,
             3
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12537,7 +12537,7 @@ There may exists other ways to achieve this answer too.`
             "k": 1
           },
           "expected": 4,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -12882,7 +12882,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             8
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -13139,7 +13139,7 @@ There may exists other ways to achieve this answer too.`
               4
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -13246,7 +13246,7 @@ There may exists other ways to achieve this answer too.`
               2
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -13354,7 +13354,7 @@ There may exists other ways to achieve this answer too.`
               4
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -13464,7 +13464,7 @@ There may exists other ways to achieve this answer too.`
               4
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -13697,7 +13697,7 @@ There may exists other ways to achieve this answer too.`
               3
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -13795,7 +13795,7 @@ There may exists other ways to achieve this answer too.`
             "r",
             "s"
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -14055,7 +14055,7 @@ There may exists other ways to achieve this answer too.`
               "aba"
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -14131,7 +14131,7 @@ There may exists other ways to achieve this answer too.`
             "n": 2
           },
           "expected": [],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -14190,7 +14190,7 @@ There may exists other ways to achieve this answer too.`
             "n": 2
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -14310,7 +14310,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -14567,7 +14567,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -14832,7 +14832,7 @@ There may exists other ways to achieve this answer too.`
               3
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -15558,7 +15558,7 @@ There may exists other ways to achieve this answer too.`
             "prerequisites": []
           },
           "expected": true,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -15808,7 +15808,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             0
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -16166,7 +16166,7 @@ There may exists other ways to achieve this answer too.`
             0,
             1
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -16517,7 +16517,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -16667,7 +16667,7 @@ There may exists other ways to achieve this answer too.`
             1,
             3
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -17155,7 +17155,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": false,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -18117,7 +18117,7 @@ There may exists other ways to achieve this answer too.`
             "distanceThreshold": 3
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -18309,7 +18309,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -18474,7 +18474,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -18609,7 +18609,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 3,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -18750,7 +18750,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 4,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -18958,7 +18958,7 @@ There may exists other ways to achieve this answer too.`
               2
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -19144,7 +19144,7 @@ There may exists other ways to achieve this answer too.`
             ]
           },
           "expected": 0,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -19510,7 +19510,7 @@ There may exists other ways to achieve this answer too.`
             null,
             true
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         },
         {
           "input": {
@@ -19529,7 +19529,7 @@ There may exists other ways to achieve this answer too.`
             null,
             false
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -19692,7 +19692,7 @@ There may exists other ways to achieve this answer too.`
             null,
             true
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         },
         {
           "input": {
@@ -19711,7 +19711,7 @@ There may exists other ways to achieve this answer too.`
             null,
             false
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -19881,7 +19881,7 @@ There may exists other ways to achieve this answer too.`
           "expected": [
             "a"
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20006,7 +20006,7 @@ Return the sentence after the replacement.`,
             "sentence": "cat cow"
           },
           "expected": "c c",
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20125,7 +20125,7 @@ Return the sentence after the replacement.`,
             null,
             5
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         },
         {
           "input": {
@@ -20144,7 +20144,7 @@ Return the sentence after the replacement.`,
             null,
             0
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20321,7 +20321,7 @@ Return the sentence after the replacement.`,
               "cat"
             ]
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20494,7 +20494,7 @@ Return the sentence after the replacement.`,
             ]
           },
           "expected": 5,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20643,7 +20643,7 @@ Return the sentence after the replacement.`,
           "expected": [
             0
           ],
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20793,7 +20793,7 @@ Return the sentence after the replacement.`,
             "n": 2
           },
           "expected": 1073741824,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20853,7 +20853,7 @@ Return the sentence after the replacement.`,
             "n": 1
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -20926,7 +20926,7 @@ Return the sentence after the replacement.`,
             ]
           },
           "expected": 7,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -21167,7 +21167,7 @@ Return the sentence after the replacement.`,
             "n": 1
           },
           "expected": 1,
-          "origin": "CareerOS practice"
+          "origin": "VisualCode practice"
         }
       ],
       "cases": [
@@ -65830,8 +65830,8 @@ Return the sentence after the replacement.`,
     return { frames, result, events };
   }
   function judgeSupport(p2) {
-    if (typeof define_CAREEROS_HELPER_CODE_default !== "undefined")
-      return define_CAREEROS_HELPER_CODE_default[p2.number] || "";
+    if (typeof define_VISUALCODE_HELPER_CODE_default !== "undefined")
+      return define_VISUALCODE_HELPER_CODE_default[p2.number] || "";
     const helpers = [];
     if (/\b(?:MinPriorityQueue|MaxPriorityQueue|PriorityQueue)\b/.test(p2.code)) {
       helpers.push(PriorityQueue.toString());
@@ -67607,7 +67607,7 @@ Return the sentence after the replacement.`,
   var difficulty = "All levels";
   var toastTimer;
   var cases = () => [...p.cases, ...Array.isArray(custom[p.id]) ? custom[p.id] : []];
-  var caseName = (i) => i < p.cases.length ? (p.examples?.[i]?.origin === "CareerOS practice" ? "Practice " : "Example ") + (i + 1) : "Custom " + (i - p.cases.length + 1);
+  var caseName = (i) => i < p.cases.length ? (p.examples?.[i]?.origin === "VisualCode practice" ? "Practice " : "Example ") + (i + 1) : "Custom " + (i - p.cases.length + 1);
   var catalog = () => mode === "structures" ? structures : mode === "saved" ? all.filter((x) => saved.has(x.id)) : archiveMode ? problems : catalogData;
   var visible = () => catalog().filter(
     (x) => (topic === "All topics" || (x.groups || [x.group]).includes(topic)) && (difficulty === "All levels" || difficulty === x.level) && (/^#\d+$/.test(query.trim()) ? x.number === Number(query.trim().slice(1)) : (x.title + " #" + (x.number || "") + " " + (x.groups || [x.group]).join(" ") + " " + x.method).toLowerCase().includes(query.trim().toLowerCase()))
@@ -68398,9 +68398,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 # Catalog sources
 
-The 27 categories and their membership follow the supplied CareerOS list. LeetCode #347 appears in two categories and uses one solver, bookmark, and set of saved cases.
+The 27 categories and their membership follow the supplied VisualCode list. LeetCode #347 appears in two categories and uses one solver, bookmark, and set of saved cases.
 
-The statements, constraints, published examples, and reference solution material were obtained from [Doocs LeetCode](https://github.com/doocs/leetcode/tree/d48ee9565dbee85b98dd8289ef4f85d3cd8a5527/solution), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each catalog entry links to its specific reference revision and the original LeetCode problem. Adaptations include text formatting, JavaScript translations and replacements, execution tracing, and additional practice inputs. The adapted reference material is distributed under the same license. The cases labeled “CareerOS practice” were authored for the visualizer.
+The statements, constraints, published examples, and reference solution material were obtained from [Doocs LeetCode](https://github.com/doocs/leetcode/tree/d48ee9565dbee85b98dd8289ef4f85d3cd8a5527/solution), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each catalog entry links to its specific reference revision and the original LeetCode problem. Adaptations include text formatting, JavaScript translations and replacements, execution tracing, and additional practice inputs. The adapted reference material is distributed under the same license. The cases labeled “VisualCode practice” were authored for the visualizer.
 
 List inputs use arrays, trees use compact level-order arrays with null placeholders, and design problems use operations paired with argument lists. Cycles and intersections preserve node identity in memory. For #142 the output is the entry index (−1 for no cycle). For #160 it is the intersection value or null. For #116 the separator "#" marks a level of next pointers.
 

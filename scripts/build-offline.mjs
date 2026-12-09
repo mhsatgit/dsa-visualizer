@@ -20,7 +20,7 @@ const result = await build({
   write: false,
   format: 'iife',
   target: 'es2022',
-  define: { __CAREEROS_HELPER_CODE__: JSON.stringify(helperCode) }
+  define: { __VISUALCODE_HELPER_CODE__: JSON.stringify(helperCode) }
 });
 const script = result.outputFiles[0].text.replaceAll(/<\/script/gi, '<\\/script');
 const licenses = [];
@@ -41,4 +41,4 @@ const standalone = html
     () =>
       '<!-- Bundled licenses\n' + licenses.join('\n\n').replaceAll('-->', '-- >') + '\n-->\n</html>'
   );
-await fs.writeFile(path.join(root, '../CareerOS-Visualizer.html'), standalone);
+await fs.writeFile(path.join(root, 'VisualCode-Visualizer.html'), standalone);

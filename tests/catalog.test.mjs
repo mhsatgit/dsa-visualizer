@@ -5,7 +5,7 @@ import { runCatalog } from '../catalog/runtime.js';
 import { accepts } from '../catalog/compare.js';
 import { problems, structures, execute } from '../engine.js';
 const entries = new Map(catalogData.map((p) => [p.number, p]));
-test('CareerOS list contains six placements per category and one shared problem', () => {
+test('VisualCode list contains six placements per category and one shared problem', () => {
   assert.equal(entries.size, 161);
   const groups = new Map();
   for (const p of catalogData) for (const g of p.groups) groups.set(g, (groups.get(g) || 0) + 1);

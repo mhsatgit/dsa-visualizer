@@ -569,8 +569,8 @@ export function runCatalog(problem, raw) {
   return { frames, result, events };
 }
 export function judgeSupport(p) {
-  if (typeof __CAREEROS_HELPER_CODE__ !== 'undefined')
-    return __CAREEROS_HELPER_CODE__[p.number] || '';
+  if (typeof __VISUALCODE_HELPER_CODE__ !== 'undefined')
+    return __VISUALCODE_HELPER_CODE__[p.number] || '';
   const helpers = [];
   if (/\b(?:MinPriorityQueue|MaxPriorityQueue|PriorityQueue)\b/.test(p.code)) {
     helpers.push(PriorityQueue.toString());
