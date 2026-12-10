@@ -1,10 +1,13 @@
 import { catalogData as problems } from './catalog/data.js';
+import { cppSolutions } from './catalog/cpp.js';
+import { legacyCppSolutions } from './catalog/legacy-cpp.js';
 import { runCatalog, judgeSupport } from './catalog/runtime.js';
 import { executionStage, stepExplanation } from './catalog/view.js';
 import { accepts } from './catalog/compare.js';
 const execute = (entry, input) =>
   entry.number ? runCatalog(entry, input) : executeLegacy(entry, input);
-const solutionCode = (entry) => (entry.number ? entry.code : legacyCode(entry));
+const solutionCode = (entry) =>
+  language === 'cpp' ? entry.number ? cppSolutions[entry.number] : legacyCppSolutions[entry.id] : entry.number ? entry.code : legacyCode(entry);
 let watchField = '',
   archiveMode = false;
 import {
@@ -64,6 +67,7 @@ if (!custom || typeof custom !== 'object' || Array.isArray(custom)) custom = {};
 let mode = 'problems',
   p = problems[0],
   tab = 'visual',
+  language = 'javascript',
   caseId = 0,
   step = 0,
   run,
@@ -123,6 +127,7 @@ function updateRoute() {
 function select(item, index = 0, result) {
   stop();
   p = item;
+  if (structures.includes(p)) language = 'javascript';
   watchField = '';
   caseId = index;
   step = 0;
@@ -202,7 +207,7 @@ const tabInfo = {
 };
 function highlight(source) {
   const tokens = source.split(
-    /(`[^`]*`|'[^'\n]*'|"[^"\n]*"|\b(?:function|const|let|for|of|if|else|while|return|new|break|null|true|false)\b|\b\d+\b)/g
+    /(`[^`]*`|'[^'\n]*'|"[^"\n]*"|\b(?:function|const|let|for|of|if|else|while|return|new|break|null|true|false|class|public|private|int|long|bool|void|string|vector|auto|using|namespace|include|struct|unordered_map|unordered_set)\b|\b\d+\b)/g
   );
   return tokens
     .map((t, i) =>
@@ -237,8 +242,8 @@ function detail() {
     return;
   }
   if (tab === 'solution')
-    pan.innerHTML = `<div class="solution"><div class="split"><h3 class="content-title">Solution approach</h3><span class="chip">JavaScript</span></div><p>${esc(p.approach)}</p>${p.time ? `<div class="complex"><span class="chip">Time · ${esc(p.time)}</span><span class="chip">Space · ${esc(p.space)}</span></div>` : ''}<div class="split"><h3 class="content-title">Implementation</h3><button id="copy" class="outline">${icon('copy')} Copy</button></div><pre class="code"><code>${
-      p.number
+    pan.innerHTML = `<div class="solution"><div class="split"><h3 class="content-title">Solution approach</h3>${structures.includes(p) ? '<span class="chip">JavaScript</span>' : `<label class="language-choice">Language <select id="language" aria-label="Solution language"><option value="javascript" ${language === 'javascript' ? 'selected' : ''}>JavaScript</option><option value="cpp" ${language === 'cpp' ? 'selected' : ''}>C++</option></select></label>`}</div><p>${esc(p.approach)}</p>${p.time ? `<div class="complex"><span class="chip">Time · ${esc(p.time)}</span><span class="chip">Space · ${esc(p.space)}</span></div>` : ''}<div class="split"><h3 class="content-title">Implementation</h3><button id="copy" class="outline">${icon('copy')} Copy</button></div><pre class="code"><code>${
+      p.number && language === 'javascript'
         ? p.code
             .split('\n')
             .map(
@@ -247,7 +252,7 @@ function detail() {
             )
             .join('')
         : highlight(solutionCode(p))
-    }</code></pre>${p.number && judgeSupport(p) ? `<details class="io"><summary>Runtime helpers</summary><pre class="code">${highlight(judgeSupport(p))}</pre></details>` : ''}</div>`;
+    }</code></pre>${language === 'cpp' ? '<p class="code-note">The interactive trace plays the JavaScript solution. C++ is provided for reading and copying.</p>' : p.number && judgeSupport(p) ? `<details class="io"><summary>Runtime helpers</summary><pre class="code">${highlight(judgeSupport(p))}</pre></details>` : ''}</div>`;
   pan.insertAdjacentHTML(
     'beforeend',
     `<div class="trace-head"><h3>${icon('activity')} Execution trace</h3><label class="case-choice">${icon('test')}<select id="example" aria-label="Trace test case">${cases()
@@ -593,7 +598,7 @@ document.addEventListener('click', async (e) => {
     case 'copy':
       try {
         await navigator.clipboard.writeText(
-          [p.number ? judgeSupport(p) : '', solutionCode(p)].filter(Boolean).join('\n\n')
+          [language === 'javascript' && p.number ? judgeSupport(p) : '', solutionCode(p)].filter(Boolean).join('\n\n')
         );
         toast('Code copied');
       } catch {
@@ -608,6 +613,11 @@ document.addEventListener('click', async (e) => {
   }
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'language') {
+    language = e.target.value;
+    detail();
+    return;
+  }
   if (e.target.id === 'watch-field') {
     watchField = e.target.value;
     paintFrame();

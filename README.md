@@ -1,6 +1,6 @@
 # VisualCode DSA Visualizer
 
-This project contains the 161 problems from the supplied VisualCode catalog, organized into 27 topics. Each problem has three runnable cases, a JavaScript solution, time and space complexity, and a trace that shows the active code and changing state. The problem library also includes the original practice collection and nine data-structure labs.
+This project contains the 161 problems from the supplied VisualCode catalog, organized into 27 topics. Each problem has three runnable cases, JavaScript and C++ solutions, time and space complexity, and a JavaScript trace that shows the active code and changing state. The problem library also includes 26 practice problems with both languages and nine JavaScript data-structure labs.
 
 ## Open and run
 
@@ -9,6 +9,8 @@ Open the included `VisualCode-Visualizer.html` in a modern browser to use it off
 Use the moon or sun icon in the header to switch appearance. The browser remembers your preference where browser storage is available.
 
 Choose **Test cases** or **+ Custom input** in the trace selector. Edit the example JSON and select **Run custom case**. Cases and bookmarks are stored in the current browser where browser storage is available. The visualizer limits the size of custom inputs and samples long traces to keep playback usable.
+
+On a problem's **Solution** tab, select **JavaScript** or **C++**, then use **Copy** to get the selected implementation. The browser visualizer executes the JavaScript solution; the C++ solutions are provided as readable LeetCode-style implementations. LeetCode supplies node definitions and standard library types for submissions.
 
 ## Verify and rebuild
 

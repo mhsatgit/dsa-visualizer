@@ -874,6 +874,21 @@ select {
   justify-content: space-between;
   gap: 8px;
 }
+.language-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--theme-sub, #53665a);
+  font-size: 12px;
+}
+.language-choice select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 9px;
+  background: var(--surface, #fff);
+  color: var(--ink);
+}
+.code-note { margin-top: 8px; }
 .complex {
   display: flex;
   gap: 8px;
