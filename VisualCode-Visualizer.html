@@ -66590,14 +66590,17 @@ public:
     if (typeof packed !== "string") throw Error("C++ trace data is missing.");
     const compressed = Uint8Array.from(atob(packed), (character) => character.charCodeAt(0));
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-    return (await new Response(stream).json()).runs;
+    const { runs } = await new Response(stream).json();
+    if (!Array.isArray(runs) || !runs.length) throw Error("C++ trace data has no cases.");
+    return runs;
   }
   function loadCppProblem(id) {
     if (!pending.has(id)) {
-      pending.set(id, load(id).catch((error) => {
-        pending.delete(id);
+      const request = load(id).catch((error) => {
+        if (pending.get(id) === request) pending.delete(id);
         throw error;
-      }));
+      });
+      pending.set(id, request);
       if (pending.size > 16) pending.delete(pending.keys().next().value);
     }
     return pending.get(id);
@@ -68170,9 +68173,10 @@ public:
     });
   }
   function drawTraceState() {
+    if (tab === "cases") return;
     const focused = document.activeElement?.id;
     detail();
-    if (focused === "language" || focused === "example") document.getElementById(focused)?.focus();
+    if (focused === "language" || focused === "example") document.getElementById(focused)?.focus({ preventScroll: true });
   }
   function switchLanguage(next) {
     if (!p || next === language) return;
@@ -68315,7 +68319,7 @@ public:
       if (run.events > run.frames.length)
         $("#panel .controls").insertAdjacentHTML(
           "afterend",
-          `<small class="sampling">${run.frames.length} snapshots across ${run.events.toLocaleString()} executed events.</small>`
+          `<small class="sampling">${run.frames.length} snapshots across ${run.events.toLocaleString()} trace events.</small>`
         );
     }
     paintFrame();

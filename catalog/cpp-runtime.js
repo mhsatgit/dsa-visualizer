@@ -12,15 +12,18 @@ async function load(id) {
   if (typeof packed !== 'string') throw Error('C++ trace data is missing.');
   const compressed = Uint8Array.from(atob(packed), (character) => character.charCodeAt(0));
   const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return (await new Response(stream).json()).runs;
+  const { runs } = await new Response(stream).json();
+  if (!Array.isArray(runs) || !runs.length) throw Error('C++ trace data has no cases.');
+  return runs;
 }
 
 export function loadCppProblem(id) {
   if (!pending.has(id)) {
-    pending.set(id, load(id).catch((error) => {
-      pending.delete(id);
+    const request = load(id).catch((error) => {
+      if (pending.get(id) === request) pending.delete(id);
       throw error;
-    }));
+    });
+    pending.set(id, request);
     // Retain recently visited problems without keeping the whole catalog in memory.
     if (pending.size > 16) pending.delete(pending.keys().next().value);
   }

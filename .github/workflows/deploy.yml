@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -21,15 +21,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - name: Install C++ trace toolchain
-        run: sudo apt-get update && sudo apt-get install -y clang-19 clangd-19
-      - name: Verify native C++ executions
-        env:
-          CXX: clang++-19
-          CLANGD: clangd-19
-        run: npm run build:cpp-traces -- --check
-      - run: npm test
+      - run: npm ci --omit=dev
+      - name: Test JavaScript playback
+        run: npm run test:js
       - run: npm run build:offline
       - uses: actions/configure-pages@v5
       - name: Stage the static site

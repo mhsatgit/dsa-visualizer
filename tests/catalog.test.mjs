@@ -1,21 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalogData } from '../catalog/data.js';
-import { cppSolutions } from '../catalog/cpp.js';
-import { legacyCppSolutions } from '../catalog/legacy-cpp.js';
 import { runCatalog } from '../catalog/runtime.js';
 import { accepts } from '../catalog/compare.js';
 import { executionStage } from '../catalog/view.js';
 import { problems, structures, execute } from '../engine.js';
 const entries = new Map(catalogData.map((p) => [p.number, p]));
-test('every catalog and practice problem has a C++ implementation', () => {
-  assert.equal(Object.keys(cppSolutions).length, catalogData.length);
-  for (const problem of catalogData) {
-    assert.match(cppSolutions[problem.number], /class Solution|class \w+|struct \w+/);
-  }
-  assert.equal(Object.keys(legacyCppSolutions).length, problems.length);
-  for (const problem of problems) assert(legacyCppSolutions[problem.id]?.length > 50);
-});
 test('VisualCode list contains six placements per category and one shared problem', () => {
   assert.equal(entries.size, 161);
   const groups = new Map();

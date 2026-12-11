@@ -8,12 +8,25 @@ import { cppResultMatches } from '../catalog/cpp-results.js';
 import { cppPlayback, loadCppProblem } from '../catalog/cpp-runtime.js';
 import { accepts } from '../catalog/compare.js';
 import { executionStage } from '../catalog/view.js';
+import { catalogData } from '../catalog/data.js';
+import { cppSolutions } from '../catalog/cpp.js';
+import { legacyCppSolutions } from '../catalog/legacy-cpp.js';
+import { problems } from '../engine.js';
 
 function tracesFor(id) {
   const packed = JSON.parse(readFileSync(new URL('../catalog/cpp-traces/' + id + '.json', import.meta.url)));
   return JSON.parse(gunzipSync(Buffer.from(packed, 'base64')));
 }
 const digest = (text) => createHash('sha256').update(text).digest('hex');
+
+test('every catalog and practice problem has a C++ implementation', () => {
+  assert.equal(Object.keys(cppSolutions).length, catalogData.length);
+  for (const problem of catalogData) {
+    assert.match(cppSolutions[problem.number], /class Solution|class \w+|struct \w+/);
+  }
+  assert.equal(Object.keys(legacyCppSolutions).length, problems.length);
+  for (const problem of problems) assert(legacyCppSolutions[problem.id]?.length > 50);
+});
 
 test('hosted playback loads and decodes trace data under the project subpath', async (t) => {
   const previous = globalThis.document;

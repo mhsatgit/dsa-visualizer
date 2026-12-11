@@ -162,9 +162,11 @@ function loadRun(result) {
   });
 }
 function drawTraceState() {
+  // The trace is shown when the user returns to Visualizer or Solution.
+  if (tab === 'cases') return;
   const focused = document.activeElement?.id;
   detail();
-  if (focused === 'language' || focused === 'example') document.getElementById(focused)?.focus();
+  if (focused === 'language' || focused === 'example') document.getElementById(focused)?.focus({ preventScroll: true });
 }
 function switchLanguage(next) {
   if (!p || next === language) return;
@@ -342,7 +344,7 @@ function detail() {
     if (run.events > run.frames.length)
       $('#panel .controls').insertAdjacentHTML(
         'afterend',
-        `<small class="sampling">${run.frames.length} snapshots across ${run.events.toLocaleString()} executed events.</small>`
+        `<small class="sampling">${run.frames.length} snapshots across ${run.events.toLocaleString()} trace events.</small>`
       );
   }
   paintFrame();
