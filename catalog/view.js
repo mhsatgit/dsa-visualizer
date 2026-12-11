@@ -15,7 +15,7 @@ function nodesDiagram(nodes, vars) {
     incoming = new Set(),
     edges = [];
   for (const [i, n] of nodes.entries()) {
-    for (const field of tree ? ['left', 'right', 'next'] : ['next', 'random']) {
+    for (const field of tree ? ['left', 'right', 'next'] : ['next', 'prev', 'random']) {
       const j = n[field];
       if (j == null || j >= nodes.length) continue;
       edges.push([i, j, field]);
@@ -53,7 +53,7 @@ function nodesDiagram(nodes, vars) {
       if (tree && field !== 'next') {
         return `<path d="M${x} ${y + 13} L${xx} ${yy - 17}" />`;
       }
-      const bend = a === b ? -47 : field === 'random' || xx <= x ? -33 : tree ? 18 : 0;
+      const bend = a === b ? -47 : field === 'prev' ? 28 : field === 'random' || xx <= x ? -33 : tree ? 18 : 0;
       return a === b
         ? `<path d="M${x - 9} ${y - 12} C${x - 40} ${y - 58} ${x + 42} ${y - 58} ${x + 10} ${y - 14}" />`
         : `<path class="${field === 'random' ? 'random-link' : ''}" d="M${x + (xx > x ? 15 : -15)} ${y} Q${(x + xx) / 2} ${(y + yy) / 2 + bend} ${xx + (xx > x ? -18 : 18)} ${yy}" />`;
@@ -223,6 +223,7 @@ export function executionStage(p, frame, input, frameCount, previous, chosen) {
       values[k]?.set instanceof Array
   );
   const graph =
+    p.view === 'graph' ||
     p.group === 'Shortest Path' ||
     p.group === 'Union Find / DSU' ||
     p.group === 'Topological Sort / DAG' ||
@@ -255,9 +256,9 @@ export function executionStage(p, frame, input, frameCount, previous, chosen) {
       'Live heap'
     );
     kind = 'Heap';
-  } else if (choice === 'Deque') {
-    visual = strip(frame.structures.Deque, {}, '', null);
-    kind = 'Deque';
+  } else if (Object.hasOwn(frame.structures || {}, choice)) {
+    visual = strip(frame.structures[choice], {}, '', null);
+    kind = choice;
   } else if (choice === 'Trie') {
     visual = prefixDiagram(frame.trie);
     kind = 'Trie';
@@ -308,7 +309,11 @@ export function executionStage(p, frame, input, frameCount, previous, chosen) {
         `<span class="local ${changed(k, v) ? 'changed' : ''}"><b>${escape(k)}</b><code>${escape(clipped(v, 90))}</code></span>`
     )
     .join('');
-  return `<div class="stage-top"><span class="stage-label">LIVE STATE</span>${options.length ? `<label class="watch-picker">Inspect <select id="watch-field" aria-label="Inspect variable or structure">${options.map((k) => `<option ${k === choice ? 'selected' : ''}>${escape(k)}</option>`).join('')}</select></label>` : ''}</div><div class="lc-diagram" aria-label="${escape(kind)}">${visual}</div><div class="trace-source"><span>${frame.line ? 'L' + frame.line : frame.done ? 'OUT' : 'IN'}</span><code>${escape(frame.line ? p.code.split('\n')[frame.line - 1].trim() : frame.done ? clipped(vars.output, 170) : clipped(input, 170))}</code></div><div class="watch-vars">${chips || '<span class="micro">INITIALIZING</span>'}</div><div class="stage-foot"><span class="legend"><i class="swatch"></i>Active pointer</span><span class="legend"><i class="swatch seen"></i>Changed variable</span><span class="event-count">Event ${frame.event.toLocaleString()} / ${frameCount.toLocaleString()}</span></div>`;
+  const location = frame.line ? 'L' + frame.line + (frame.column ? ':' + frame.column : '') :
+    frame.done ? 'OUT' : frame.phase ? 'CALL' : 'IN';
+  const sourceText = frame.line || frame.phase ? frame.message :
+    frame.done ? clipped(vars.output, 170) : clipped(input, 170);
+  return `<div class="stage-top"><span class="stage-label">LIVE STATE${frame.depth > 1 ? ' · CALL DEPTH ' + frame.depth : ''}</span>${options.length ? `<label class="watch-picker">Inspect <select id="watch-field" aria-label="Inspect variable or structure">${options.map((k) => `<option ${k === choice ? 'selected' : ''}>${escape(k)}</option>`).join('')}</select></label>` : ''}</div><div class="lc-diagram" aria-label="${escape(kind)}">${visual}</div><div class="trace-source"><span>${location}</span><code>${escape(sourceText)}</code></div><div class="watch-vars">${chips || '<span class="micro">INITIALIZING</span>'}</div><div class="stage-foot"><span class="legend"><i class="swatch"></i>Active pointer</span><span class="legend"><i class="swatch seen"></i>Changed variable</span><span class="event-count">Event ${frame.event.toLocaleString()} / ${frameCount.toLocaleString()}</span></div>`;
 }
 export function stepExplanation(frame, prev) {
   if (!frame.line) return frame.message;
@@ -316,7 +321,7 @@ export function stepExplanation(frame, prev) {
     ([k, v]) => JSON.stringify(prev?.vars?.[k]) !== JSON.stringify(v)
   );
   const code = frame.message;
-  const action = /^return\b/.test(code)
+  const action = frame.phase === 'after' ? 'Finish the highlighted statement' : /^return\b/.test(code)
     ? 'Return from this call'
     : /^if\b/.test(code)
       ? 'Check the branch condition'

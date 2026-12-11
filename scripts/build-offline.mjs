@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { catalogData } from '../catalog/data.js';
 import { judgeSupport } from '../catalog/runtime.js';
+import { cppProblems } from './cpp-cases.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 let css = await fs.readFile(path.join(root, 'style.css'), 'utf8');
@@ -14,13 +15,19 @@ for (const match of [...css.matchAll(/url\((assets\/fonts\/[^)]+)\)/g)]) {
 const helperCode = Object.fromEntries(
   catalogData.map((problem) => [problem.number, judgeSupport(problem)]).filter(([, code]) => code)
 );
+const cppTraces = Object.fromEntries(await Promise.all(cppProblems.map(async ({ id }) => [
+  id, JSON.parse(await fs.readFile(path.join(root, 'catalog', 'cpp-traces', id + '.json'), 'utf8'))
+])));
 const result = await build({
   entryPoints: [path.join(root, 'app.js')],
   bundle: true,
   write: false,
   format: 'iife',
   target: 'es2022',
-  define: { __VISUALCODE_HELPER_CODE__: JSON.stringify(helperCode) }
+  define: {
+    __VISUALCODE_HELPER_CODE__: JSON.stringify(helperCode),
+    __VISUALCODE_CPP_TRACES__: JSON.stringify(cppTraces)
+  }
 });
 const script = result.outputFiles[0].text.replaceAll(/<\/script/gi, '<\\/script');
 const licenses = [];

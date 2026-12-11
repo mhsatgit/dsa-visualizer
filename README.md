@@ -1,6 +1,6 @@
 # VisualCode DSA Visualizer
 
-This project contains the 161 problems from the supplied VisualCode catalog, organized into 27 topics. Each problem has three runnable cases, JavaScript and C++ solutions, time and space complexity, and a JavaScript trace that shows the active code and changing state. The problem library also includes 26 practice problems with both languages and nine JavaScript data-structure labs.
+VisualCode contains 161 catalog problems organized into 27 topics, 26 problems in the practice archive, and nine JavaScript data-structure labs. The 536 built-in problem cases support JavaScript and C++ playback. C++ traces record the displayed implementation's executed lines, changing variables, and data structures.
 
 ## Open and run
 
@@ -10,14 +10,14 @@ Use the moon or sun icon in the header to switch appearance. The browser remembe
 
 Choose **Test cases** or **+ Custom input** in the trace selector. Edit the example JSON and select **Run custom case**. Cases and bookmarks are stored in the current browser where browser storage is available. The visualizer limits the size of custom inputs and samples long traces to keep playback usable.
 
-On a problem's **Solution** tab, select **JavaScript** or **C++**, then use **Copy** to get the selected implementation. The browser visualizer executes the JavaScript solution; the C++ solutions are provided as readable LeetCode-style implementations. LeetCode supplies node definitions and standard library types for submissions.
+Select **C++** on **Visualizer** or **Solution** and choose a built-in case. **Play**, the step buttons, and the slider keep the highlighted C++ code and live state in sync. Use **Copy** on the Solution tab for the clean implementation. C++ cases replay recorded native runs and work offline. Custom inputs run with JavaScript.
 
 ## Verify and rebuild
 
-- `npm test` checks all 483 built-in cases, custom cases from each topic, and the original practice and structure labs.
+- `npm test` checks all 536 bundled C++ traces, the catalog's 483 JavaScript cases, custom cases from each topic, and the original practice and structure labs.
 - `npm run test:watch` reruns the suite as source files change.
-- The **483 cases verified** indicator reruns the catalog checks on demand.
-- With Node.js 24, run `npm ci` to install the build tools. If you change the solution source in `catalog/data.js`, run `npm run build:traces` before testing. Run `npm run build:offline` to regenerate the standalone HTML.
+- Click the verification badge to check the selected language.
+- With Node.js 24, run `npm ci` to install the build tools. If you change JavaScript in `catalog/data.js`, run `npm run build:traces` before testing. If you change a C++ solution or its fixtures, regenerate the corresponding trace with `npm run build:cpp-traces -- lc-239`, or omit the problem ID to rebuild all traces. The generator uses a C++23 compiler and clangd. Set `CXX` and `CLANGD` to their executable names or paths. On Windows, run from a Visual Studio Developer Command Prompt to use MSVC. Run `npm run build:offline` after regenerating traces to update the single-file version.
 
 The catalog links to the original LeetCode pages and the specific Doocs reference revision. The 387 published examples and 96 VisualCode practice cases are labeled in the interface. [Catalog sources](catalog/SOURCES.md)
 

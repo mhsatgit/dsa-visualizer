@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 3000 --bind 0.0.0.0",
-    "test": "node --test tests/catalog.test.mjs",
-    "test:watch": "node --test --watch tests/catalog.test.mjs",
+    "test": "node --test tests/catalog.test.mjs tests/cpp.test.mjs",
+    "test:watch": "node --test --watch tests/catalog.test.mjs tests/cpp.test.mjs",
     "build:offline": "node scripts/build-offline.mjs",
-    "build:traces": "node scripts/build-traces.mjs"
+    "build:traces": "node scripts/build-traces.mjs",
+    "build:cpp-traces": "node scripts/build-cpp-traces.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

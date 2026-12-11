@@ -4,10 +4,13 @@ import { legacyCppSolutions } from './catalog/legacy-cpp.js';
 import { runCatalog, judgeSupport } from './catalog/runtime.js';
 import { executionStage, stepExplanation } from './catalog/view.js';
 import { accepts } from './catalog/compare.js';
+import { cppResultMatches } from './catalog/cpp-results.js';
+import { cppPlayback, loadCppProblem } from './catalog/cpp-runtime.js';
 const execute = (entry, input) =>
   entry.number ? runCatalog(entry, input) : executeLegacy(entry, input);
+const cppCode = (entry) => entry.number ? cppSolutions[entry.number] : legacyCppSolutions[entry.id];
 const solutionCode = (entry) =>
-  language === 'cpp' ? entry.number ? cppSolutions[entry.number] : legacyCppSolutions[entry.id] : entry.number ? entry.code : legacyCode(entry);
+  language === 'cpp' ? cppCode(entry) : entry.number ? entry.code : legacyCode(entry);
 let watchField = '',
   archiveMode = false;
 import {
@@ -71,6 +74,8 @@ let mode = 'problems',
   caseId = 0,
   step = 0,
   run,
+  runRequest,
+  runError,
   speed = 1,
   timer = null,
   query = '',
@@ -131,8 +136,44 @@ function select(item, index = 0, result) {
   watchField = '';
   caseId = index;
   step = 0;
-  run = result ?? execute(p, cases()[caseId]);
+  loadRun(result);
   updateRoute();
+}
+function loadRun(result) {
+  const request = {};
+  runRequest = request;
+  runError = '';
+  run = undefined;
+  if (language === 'javascript') {
+    run = result ?? execute(p, cases()[caseId]);
+    return;
+  }
+  if (caseId >= p.cases.length) return;
+  const entry = p, index = caseId;
+  loadCppProblem(entry.id).then((traces) => {
+    if (runRequest !== request) return;
+    if (!traces?.[index]) throw Error('This built-in case has no C++ trace.');
+    run = cppPlayback(traces[index], entry.cases[index], cppCode(entry));
+    drawTraceState();
+  }).catch((error) => {
+    if (runRequest !== request) return;
+    runError = error.message;
+    drawTraceState();
+  });
+}
+function drawTraceState() {
+  const focused = document.activeElement?.id;
+  detail();
+  if (focused === 'language' || focused === 'example') document.getElementById(focused)?.focus();
+}
+function switchLanguage(next) {
+  if (!p || next === language) return;
+  stop();
+  language = next;
+  step = 0;
+  watchField = '';
+  loadRun();
+  detail();
 }
 function switchMode(next, id) {
   stop();
@@ -221,6 +262,29 @@ function highlight(source) {
     )
     .join('');
 }
+function sourceRows(source) {
+  return source.split('\n').map((line, i) =>
+    `<span class="source-row" data-line="${i + 1}"><i aria-hidden="true">${i + 1}</i>${highlight(line)}</span>`
+  ).join('');
+}
+function languageChoice() {
+  if (structures.includes(p)) return '<span class="chip">JavaScript</span>';
+  return `<label class="language-choice">Language <select id="language" aria-label="Playback language"><option value="javascript" ${language === 'javascript' ? 'selected' : ''}>JavaScript</option><option value="cpp" ${language === 'cpp' ? 'selected' : ''}>C++</option></select></label>`;
+}
+function cppNotes(entry) {
+  if (entry.number === 239 || entry.id === 'sliding-maximum') {
+    return [
+      'Push each value and its index onto a max heap. Remove expired entries from the top, then read the maximum for the current window.',
+      'O(n log n)', 'O(n)', 'Max heap'
+    ];
+  }
+  if (entry.number === 733) {
+    return [
+      'Recolor the starting cell and recursively visit its four neighbors. A recolored cell no longer matches the original color.',
+      'O(m × n)', 'O(m × n)', 'Depth-first search'
+    ];
+  }
+}
 function detail() {
   const host = $('#detail');
   if (!p) {
@@ -228,7 +292,7 @@ function detail() {
       '<div class="tab-content empty">Choose a problem in the studio and use its bookmark to save it here.</div>';
     return;
   }
-  host.innerHTML = `<div class="problem-head"><div class="panel-top"><span class="eyebrow">${structures.includes(p) ? 'STRUCTURE' : 'PROBLEM'} ${p.number ? '#' + p.number : String((structures.includes(p) ? structures : archive).indexOf(p) + 1).padStart(3, '0')}</span><div class="card-actions"><button id="bookmark" class="icon-btn ${saved.has(p.id) ? 'saved-icon' : ''}" title="${saved.has(p.id) ? 'Remove bookmark' : 'Save to library'}" aria-label="${saved.has(p.id) ? 'Remove bookmark' : 'Save to library'}" aria-pressed="${saved.has(p.id)}">${icon('save')}</button></div></div><h2>${esc(p.title)}</h2><div class="meta"><span class="chip difficulty ${p.level.toLowerCase()}">${p.level}</span><span class="chip">${esc(p.method)}</span></div><p class="description">${esc(p.number ? p.description.split('\n')[0] : p.description)}</p>${p.number ? `<details class="statement"><summary>Problem details &amp; constraints</summary><div class="statement-body"><p>${esc(p.description)}</p><h4>Constraints</h4><p>${esc(p.constraints)}</p><a href="${esc(p.source)}" target="_blank" rel="noreferrer">Open LeetCode #${p.number} ↗</a> · <a href="${esc(p.reference)}" target="_blank" rel="noreferrer">Doocs reference ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></div></details>` : ''}</div><div class="tabs" role="tablist" aria-label="Problem details">${Object.entries(
+  host.innerHTML = `<div class="problem-head"><div class="panel-top"><span class="eyebrow">${structures.includes(p) ? 'STRUCTURE' : 'PROBLEM'} ${p.number ? '#' + p.number : String((structures.includes(p) ? structures : archive).indexOf(p) + 1).padStart(3, '0')}</span><div class="card-actions"><button id="bookmark" class="icon-btn ${saved.has(p.id) ? 'saved-icon' : ''}" title="${saved.has(p.id) ? 'Remove bookmark' : 'Save to library'}" aria-label="${saved.has(p.id) ? 'Remove bookmark' : 'Save to library'}" aria-pressed="${saved.has(p.id)}">${icon('save')}</button></div></div><h2>${esc(p.title)}</h2><div class="meta"><span class="chip difficulty ${p.level.toLowerCase()}">${p.level}</span><span class="chip">${esc(language === 'cpp' ? cppNotes(p)?.[3] || 'C++' : p.method)}</span></div><p class="description">${esc(p.number ? p.description.split('\n')[0] : p.description)}</p>${p.number ? `<details class="statement"><summary>Problem details &amp; constraints</summary><div class="statement-body"><p>${esc(p.description)}</p><h4>Constraints</h4><p>${esc(p.constraints)}</p><a href="${esc(p.source)}" target="_blank" rel="noreferrer">Open LeetCode #${p.number} ↗</a> · <a href="${esc(p.reference)}" target="_blank" rel="noreferrer">Doocs reference ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></div></details>` : ''}</div><div class="tabs" role="tablist" aria-label="Problem details">${Object.entries(
     tabInfo
   )
     .map(
@@ -241,34 +305,33 @@ function detail() {
     pan.innerHTML = casesTab();
     return;
   }
-  if (tab === 'solution')
-    pan.innerHTML = `<div class="solution"><div class="split"><h3 class="content-title">Solution approach</h3>${structures.includes(p) ? '<span class="chip">JavaScript</span>' : `<label class="language-choice">Language <select id="language" aria-label="Solution language"><option value="javascript" ${language === 'javascript' ? 'selected' : ''}>JavaScript</option><option value="cpp" ${language === 'cpp' ? 'selected' : ''}>C++</option></select></label>`}</div><p>${esc(p.approach)}</p>${p.time ? `<div class="complex"><span class="chip">Time · ${esc(p.time)}</span><span class="chip">Space · ${esc(p.space)}</span></div>` : ''}<div class="split"><h3 class="content-title">Implementation</h3><button id="copy" class="outline">${icon('copy')} Copy</button></div><pre class="code"><code>${
-      p.number && language === 'javascript'
-        ? p.code
-            .split('\n')
-            .map(
-              (line, i) =>
-                `<span class="source-row" data-line="${i + 1}"><i>${i + 1}</i>${highlight(line)}</span>`
-            )
-            .join('')
-        : highlight(solutionCode(p))
-    }</code></pre>${language === 'cpp' ? '<p class="code-note">The interactive trace plays the JavaScript solution. C++ is provided for reading and copying.</p>' : p.number && judgeSupport(p) ? `<details class="io"><summary>Runtime helpers</summary><pre class="code">${highlight(judgeSupport(p))}</pre></details>` : ''}</div>`;
+  if (tab === 'solution') {
+    const code = solutionCode(p);
+    const notes = language === 'cpp' ? cppNotes(p) : [p.approach, p.time, p.space];
+    pan.innerHTML = `<div class="solution"><div class="split"><h3 class="content-title">Implementation</h3><div class="trace-selectors">${languageChoice()}<button id="copy" class="outline">${icon('copy')} Copy</button></div></div>${notes ? `<p>${esc(notes[0])}</p>${notes[1] ? `<div class="complex"><span class="chip">Time ${esc(notes[1])}</span><span class="chip">Space ${esc(notes[2])}</span></div>` : ''}` : ''}<pre class="code playback-code"><code>${p.number || language === 'cpp' ? sourceRows(code) : highlight(code)}</code></pre>${language === 'javascript' && p.number && judgeSupport(p) ? `<details class="io"><summary>Runtime helpers</summary><pre class="code">${highlight(judgeSupport(p))}</pre></details>` : ''}</div>`;
+  }
+  pan.insertAdjacentHTML('beforeend', `<div class="trace-head"><h3>${icon('activity')} Execution trace</h3><div class="trace-selectors">${tab === 'visual' ? languageChoice() : ''}<label class="case-choice">${icon('test')}<select id="example" aria-label="Trace test case">${cases().map((_, i) => `<option value="${i}" ${i === caseId ? 'selected' : ''}>${caseName(i)}</option>`).join('')}<option value="new">+ Custom input</option></select></label></div></div>`);
+  if (!run) {
+    if (caseId >= p.cases.length) {
+      pan.insertAdjacentHTML('beforeend', '<p>Custom inputs use JavaScript playback.</p><button class="outline" id="use-javascript">Run with JavaScript</button>');
+    } else if (runError) {
+      pan.insertAdjacentHTML('beforeend', `<p class="error" role="alert">${esc(runError)}</p><button class="outline" id="retry-cpp">Retry C++ trace</button>`);
+    } else {
+      pan.insertAdjacentHTML('beforeend', '<p role="status">Loading C++ trace…</p>');
+    }
+    return;
+  }
+  const showCode = language === 'cpp' && tab === 'visual';
   pan.insertAdjacentHTML(
     'beforeend',
-    `<div class="trace-head"><h3>${icon('activity')} Execution trace</h3><label class="case-choice">${icon('test')}<select id="example" aria-label="Trace test case">${cases()
-      .map(
-        (_, i) => `<option value="${i}" ${i === caseId ? 'selected' : ''}>${caseName(i)}</option>`
-      )
-      .join(
-        ''
-      )}<option value="new">+ Custom input</option></select></label></div><div class="stage" id="stage"></div><div class="controls"><button class="primary" id="play"></button><button class="icon-btn" id="prev" title="Previous step" aria-label="Previous step">${icon('prev')}</button><button class="icon-btn" id="next" title="Next step" aria-label="Next step">${icon('next')}</button><button class="icon-btn" id="reset" title="Restart trace" aria-label="Restart trace">${icon('reset')}</button><label class="speed"><select id="speed" aria-label="Playback speed">${[0.5, 1, 1.5, 2, 3].map((n) => `<option value="${n}" ${n === speed ? 'selected' : ''}>${n}×</option>`).join('')}</select></label><span class="step-number" id="step-count"></span></div><input id="scrub" class="scrubber" type="range" min="0" max="${run.frames.length - 1}" value="${step}" aria-label="Trace position"><div class="explain" aria-live="polite">${icon('bulb')}<div><strong id="step-title"></strong><span id="step-msg"></span></div></div>`
+    `<div class="${showCode ? 'playback-layout' : ''}">${showCode ? `<pre class="code playback-code" aria-label="C++ source"><code>${sourceRows(cppCode(p))}</code></pre>` : ''}<div class="stage" id="stage"></div></div><div class="controls"><button class="primary" id="play"></button><button class="icon-btn" id="prev" title="Previous step" aria-label="Previous step">${icon('prev')}</button><button class="icon-btn" id="next" title="Next step" aria-label="Next step">${icon('next')}</button><button class="icon-btn" id="reset" title="Restart trace" aria-label="Restart trace">${icon('reset')}</button><label class="speed"><select id="speed" aria-label="Playback speed">${[0.5, 1, 1.5, 2, 3].map((n) => `<option value="${n}" ${n === speed ? 'selected' : ''}>${n}×</option>`).join('')}</select></label><span class="step-number" id="step-count"></span></div><input id="scrub" class="scrubber" type="range" min="0" max="${run.frames.length - 1}" value="${step}" aria-label="Trace position"><div class="explain" aria-live="polite">${icon('bulb')}<div><strong id="step-title"></strong><span id="step-msg"></span></div></div>`
   );
   pan.insertAdjacentHTML(
     'beforeend',
     `<details class="io"><summary>Input &amp; output</summary><div class="io-body"><b>Input</b> &nbsp;${esc(JSON.stringify(cases()[caseId]))}<br><b>Output</b> &nbsp;${esc(JSON.stringify(run.result))}</div></details>`
   );
-  if (p.number) {
-    const example = p.examples[caseId];
+  if (p.number || language === 'cpp') {
+    const example = p.examples?.[caseId];
     if (example) {
       const pass = accepts(p.number, cases()[caseId], run.result, example.expected);
       $('#panel .io:last-child')?.insertAdjacentHTML(
@@ -352,10 +415,12 @@ function paintFrame() {
   if (!$('#stage')) return;
   const f = run.frames[step],
     input = cases()[caseId];
-  if (p.number) {
+  const cpp = language === 'cpp';
+  if (p.number || cpp) {
     const stage = $('#stage'),
       scroll = stage.querySelector('.lc-diagram')?.scrollLeft || 0;
-    stage.innerHTML = executionStage(p, f, input, run.events, run.frames[step - 1], watchField);
+    const problem = cpp ? { ...p, keys: p.keys || Object.keys(input) } : p;
+    stage.innerHTML = executionStage(problem, f, input, run.events, run.frames[step - 1], watchField);
     stage.querySelector('.lc-diagram').scrollLeft = scroll;
     const activeNode = stage.querySelector('.current,.current-cell');
     if (activeNode) {
@@ -370,7 +435,8 @@ function paintFrame() {
     if (line) {
       line.classList.add('active');
       const pre = line.closest('pre');
-      pre.scrollTop = line.offsetTop - pre.offsetTop - pre.clientHeight / 2;
+      pre.scrollTop += line.getBoundingClientRect().top - pre.getBoundingClientRect().top -
+        (pre.clientHeight - line.offsetHeight) / 2;
     }
   } else {
     const isNet = ['heap', 'graph', 'tree'].includes(p.view) || (p.view === 'double' && f.edges);
@@ -447,7 +513,7 @@ function paintFrame() {
     : step === 0
       ? 'Starting state'
       : 'Step ' + (step + 1);
-  $('#step-msg').textContent = p.number ? stepExplanation(f, run.frames[step - 1]) : f.message;
+  $('#step-msg').textContent = p.number || cpp ? stepExplanation(f, run.frames[step - 1]) : f.message;
   $('#prev').disabled = step === 0;
   $('#next').disabled = f.done;
   $('#scrub').value = step;
@@ -585,6 +651,13 @@ document.addEventListener('click', async (e) => {
     case 'play':
       play();
       break;
+    case 'use-javascript':
+      switchLanguage('javascript');
+      break;
+    case 'retry-cpp':
+      loadRun();
+      detail();
+      break;
     case 'prev':
     case 'next':
     case 'reset':
@@ -614,8 +687,8 @@ document.addEventListener('click', async (e) => {
 });
 document.addEventListener('change', (e) => {
   if (e.target.id === 'language') {
-    language = e.target.value;
-    detail();
+    switchLanguage(e.target.value);
+    $('#language')?.focus({ preventScroll: true });
     return;
   }
   if (e.target.id === 'watch-field') {
@@ -664,6 +737,7 @@ document.addEventListener('submit', (e) => {
       throw new Error('Enter valid JSON. Use double quotes around field names and strings.');
     }
     const result = execute(p, input);
+    language = 'javascript';
     if (!Array.isArray(custom[p.id])) custom[p.id] = [];
     custom[p.id].push(input);
     const ok = write(casesKey, custom);
@@ -696,6 +770,10 @@ route();
 let checking = false;
 function verifyExamples() {
   if (checking) return;
+  if (language === 'cpp') {
+    verifyCppExamples();
+    return;
+  }
   checking = true;
   const button = $('#verify'),
     label = button.querySelector('span');
@@ -728,13 +806,44 @@ function verifyExamples() {
     button.disabled = false;
     label.textContent = failures.length
       ? failures.length + ' failed checks'
-      : passed + ' cases verified';
+      : passed + ' JS cases verified';
     button.title = failures.length
       ? failures.join('\n')
-      : 'All built-in cases matched their expected outputs. Click to run again.';
+      : 'All built-in catalog cases matched their JavaScript outputs. Click to check the selected language.';
     button.classList.toggle('has-errors', Boolean(failures.length));
   }
   setTimeout(batch, 40);
+}
+async function verifyCppExamples() {
+  checking = true;
+  const button = $('#verify'), label = button.querySelector('span');
+  button.disabled = true;
+  const entries = [...problems, ...archive];
+  const total = entries.reduce((count, entry) => count + entry.cases.length, 0);
+  const failures = [];
+  let checked = 0;
+  for (const entry of entries) {
+    try {
+      const traces = await loadCppProblem(entry.id);
+      for (const [index, input] of entry.cases.entries()) {
+        const trace = traces?.[index];
+        const pass = trace?.frames?.some((frame) => frame.line > 0) &&
+          (entry.number
+            ? accepts(entry.number, input, trace.result, entry.examples[index].expected)
+            : cppResultMatches(entry.id, input, trace.result, index));
+        if (!pass) failures.push(entry.title + ' case ' + (index + 1));
+      }
+    } catch (error) {
+      failures.push(entry.title + ' (' + error.message + ')');
+    }
+    checked += entry.cases.length;
+    label.textContent = 'Checking C++ ' + checked + ' / ' + total;
+  }
+  checking = false;
+  button.disabled = false;
+  label.textContent = failures.length ? failures.length + ' failed C++ checks' : total + ' C++ cases verified';
+  button.title = failures.length ? failures.join('\n') : 'All built-in C++ traces matched their expected outputs.';
+  button.classList.toggle('has-errors', Boolean(failures.length));
 }
 $('#verify').onclick = verifyExamples;
 verifyExamples();

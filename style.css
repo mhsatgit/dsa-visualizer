@@ -1446,6 +1446,37 @@ dialog [hidden] {
   background: #316347;
   border-radius: 3px;
 }
+.trace-selectors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.playback-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.playback-layout > .playback-code {
+  position: relative;
+  min-width: 0;
+  max-height: 350px;
+  margin: 0;
+  overflow: auto;
+}
+.playback-code .source-row {
+  min-width: max-content;
+}
+@media (max-width: 930px) {
+  .playback-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .playback-layout > .playback-code {
+    max-height: 210px;
+  }
+}
 .case-origin,
 .sampling {
   color: var(--theme-sub, #5c7162);

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +22,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Install C++ trace toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang-19 clangd-19
+      - name: Verify native C++ executions
+        env:
+          CXX: clang++-19
+          CLANGD: clangd-19
+        run: npm run build:cpp-traces -- --check
       - run: npm test
       - run: npm run build:offline
       - uses: actions/configure-pages@v5
